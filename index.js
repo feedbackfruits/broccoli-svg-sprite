@@ -35,11 +35,11 @@ function SvgSprite(inputTrees, options) {
     }
     if ((inputTrees) && (inputTrees.include) && (inputTrees.include.length > 0)) {
         _options.includeGlob = inputTrees.include;
-        _options.cacheInclude = [globToRegExp(inputTrees.include)];
+        _options.cacheInclude = inputTrees.include.map(function (glob) { return globToRegExp(glob); });
     }
     if ((inputTrees) && (inputTrees.exclude) && (inputTrees.exclude.length > 0)) {
         _options.excludeGlob = inputTrees.exclude;
-        _options.cacheExclude = [globToRegExp(inputTrees.exclude)];
+        _options.cacheExclude = inputTrees.exclude.map(function (glob) { return globToRegExp(glob); });
     }
     CachingWriter.call(this, [inputTrees.srcDir], _options);
     this.options = _options;
